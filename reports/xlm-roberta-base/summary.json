@@ -1,0 +1,49 @@
+{
+  "model": "xlm-roberta-base",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "params_total": 98400003,
+  "params_trainable": 71471619,
+  "frozen_embeddings": true,
+  "frozen_layers": 2,
+  "pruned_vocab": true,
+  "gradient_checkpointing": false,
+  "effective_batch": 32,
+  "epochs": 5,
+  "best_epoch": 5,
+  "best_val_macro_f1": 0.7098,
+  "best_val_acc": 0.71,
+  "checkpoint_bytes": 142962726,
+  "train_seconds": 749.3,
+  "device": "cuda",
+  "args": {
+    "model": "xlm-roberta-base",
+    "data_dir": "data",
+    "epochs": "5",
+    "batch_size": "8",
+    "accumulation_steps": "4",
+    "max_length": "64",
+    "lr": "2.5e-05",
+    "weight_decay": "0.01",
+    "warmup_ratio": "0.06",
+    "freeze_embeddings": "True",
+    "freeze_layers": "2",
+    "vocab_map": "data\\vocab_map.json",
+    "init_from": "None",
+    "gradient_checkpointing": "False",
+    "seed": "42",
+    "num_workers": "0",
+    "out": "reports\\xlm-roberta-base"
+  },
+  "test_acc": 0.6975,
+  "test_macro_f1": 0.6967,
+  "test_loss": 0.7009,
+  "per_class_recall": {
+    "negative": 0.6525,
+    "neutral": 0.6012,
+    "positive": 0.8388
+  }
+}

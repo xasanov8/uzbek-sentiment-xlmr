@@ -1,0 +1,15 @@
+# PyTorch: GPU uchun CUDA versiyasini alohida o'rnating, masalan
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.4
+transformers>=4.44
+sentencepiece>=0.2
+safetensors>=0.4
+
+# Ma'lumot tayyorlash
+pandas>=2.2
+pyarrow>=17.0
+
+# Baseline, metrikalar, grafiklar
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.9

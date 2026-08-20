@@ -1,0 +1,22 @@
+{
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "rating_to_label": {
+    "very poor": "negative",
+    "poor": "negative",
+    "fair": "neutral",
+    "good": "positive",
+    "excellent": "positive"
+  },
+  "per_class": 8000,
+  "seed": 42,
+  "source": "risqaliyevds/uzbek-sentiment-analysis",
+  "counts": {
+    "train": 19200,
+    "val": 2400,
+    "test": 2400
+  }
+}

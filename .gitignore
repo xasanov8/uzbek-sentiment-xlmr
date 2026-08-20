@@ -1,0 +1,26 @@
+# Tayyorlangan dataset repozitoriyga kiritilmaydi — uni bitta buyruq
+# bilan qayta yaratish mumkin:
+#     python scripts/prepare_data.py --per-class 8000
+# Manba: risqaliyevds/uzbek-sentiment-analysis (HuggingFace)
+data/*.jsonl
+data/*.parquet
+
+# Fine-tune qilingan model og'irliklari (~1.1 GB)
+reports/**/best/
+*.safetensors
+*.bin
+*.pt
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.aivenv/
+.pytest_cache/
+.DS_Store
+
+# Oraliq o'qitish loglari (natijalar summary.json / history.json da)
+reports/*.log
+
+# Delta checkpoint 136 MB — GitHub'ning 100 MB fayl chegarasidan katta.
+# Qayta yaratish: README'dagi "Qayta ishlab ko'rish" bo'limi (~13 daqiqa).

@@ -1,0 +1,177 @@
+[
+  {
+    "text": "brak umuman tafsya bermiyman zaryadu 4soxatga yetadi 3kun tutdim afsuski",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9807
+  },
+  {
+    "text": "uzum marketga kottakon raxmat olgan pastelim juda zur sifatli ekan manga yokti xizmatilaga xam gap yuk tez yetkazip berdila ishilaga omad",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9774
+  },
+  {
+    "text": "narxlari ajoyib bunday narxda hech qayerdan topolmisiz tavsiya qilaman sifati ham zòr. tozalashga juda qulay ekan",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9759
+  },
+  {
+    "text": "tapochka juda ham sifatli ,yumwoq,qulay,xaridimdan mamnunman,raxmat uzum marketga",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9716
+  },
+  {
+    "text": "umuman tushmadi manga kimga qanaqa ham kichkina ham ozidan kop musr tokadi kiprikla bir biriga slishkom yopishib ochilmidi qopol turdi",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9655
+  },
+  {
+    "text": "juda ham zur hudi uzidan ekan pijamami hammaga tafsiya etaman katta rahmat!",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9655
+  },
+  {
+    "text": "soat menga juda yokdi, kutganimdan xam alo, uzum marketga raxma",
+    "rating": "very poor",
+    "true": "negative",
+    "pred": "positive",
+    "confidence": 0.9648
+  },
+  {
+    "text": "chiroyli va sifatli ekan yana buyurtma qilaman nasib qilsa",
+    "rating": "poor",
+    "true": "negative",
+    "pred": "positive",
+    "confidence": 0.964
+  },
+  {
+    "text": "mahsulotni ovoldm raxmat kottakon. mahsulot sifati alo darajada ishilaga omad",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9639
+  },
+  {
+    "text": "umuman nechta narsa osam o'sha ogan razmetibda kemadi blee hamisha yo katta yo kichkinani keldi",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9634
+  },
+  {
+    "text": "sifatiga gap yoq , buni qana qib olaman",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9632
+  },
+  {
+    "text": "yemon emas. tavsiya kilaman",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9632
+  },
+  {
+    "text": "menga bu krossovka juda yoqdi rasmda ko'rsatilganidek ekan uzum market va uni hodimlariga katta rahmat",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9623
+  },
+  {
+    "text": "ishlaringga omad ishlarini allox xayrli,barakotli kilsin yanayam chokeilarga chikilar iloxim",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9617
+  },
+  {
+    "text": "juda yomon zaryadi tez ketadi vapshe",
+    "rating": "excellent",
+    "true": "positive",
+    "pred": "negative",
+    "confidence": 0.9616
+  },
+  {
+    "text": "uzum marketga gap yo'q. olgan maxsulotim o'zimga yoqdi va mos keldi",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9592
+  },
+  {
+    "text": "foydalanib ko'rdim, effekti sezildi juda ham ajoyib, menga yoqdi",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9591
+  },
+  {
+    "text": "juda ajoyib,sifatli va hamyonbop menga yoqdi rahmat kattakon",
+    "rating": "very poor",
+    "true": "negative",
+    "pred": "positive",
+    "confidence": 0.9582
+  },
+  {
+    "text": "manga yoqmadi umuman videodagiga oxshamiydi",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9569
+  },
+  {
+    "text": "hamma maqtab otziv qoldirgani uchun zakaz qilib korgandim krishkasi siniq keldi ochilib tókilib kelgan boshqa narsalarimga ham tókilgan krishkasi umuman yuq",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9554
+  },
+  {
+    "text": "puliga arzimaydi tel qilinganda gapglashalmayapman",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9547
+  },
+  {
+    "text": "yetkazib berish sifati zor. afsuski mahsulot qadogidan allaqachon ochilgan ekan. ichidagi kabel original ekaniga umid qilaman!",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9538
+  },
+  {
+    "text": "xizmat juda tez va sifatli ekan raxmat",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.9537
+  },
+  {
+    "text": "juda yaxshi ekan, namlik darajasini bilib, uvlajnitelni shunga qarab yoqaman",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "positive",
+    "confidence": 0.953
+  },
+  {
+    "text": "sifati yaxshi emaskan simlari chiqib qoldi bir kunda",
+    "rating": "fair",
+    "true": "neutral",
+    "pred": "negative",
+    "confidence": 0.9509
+  }
+]
