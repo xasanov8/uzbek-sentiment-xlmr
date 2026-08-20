@@ -119,16 +119,45 @@ def load_checkpoint(checkpoint_dir: Path, device: torch.device | str = "cpu"):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     checkpoint_dir = Path(checkpoint_dir)
-    meta = json.loads((checkpoint_dir / META_FILE).read_text(encoding="utf-8"))
     config = json.loads((checkpoint_dir / "config.json").read_text(encoding="utf-8"))
-
     tokenizer = AutoTokenizer.from_pretrained(checkpoint_dir)
 
+    # --- Mustaqil checkpoint ---
+    # scripts/export_standalone.py yasagan papkada delta emas, to'liq
+    # (lekin allaqachon qisqartirilgan) model yotadi. Bunday holda asos
+    # modelni umuman yuklash shart emas: ~2 GB o'rniga ~400 MB.
+    if not (checkpoint_dir / META_FILE).exists():
+        model = AutoModelForSequenceClassification.from_pretrained(checkpoint_dir)
+        model = model.float()
+        remapper = None
+        vocab_file = checkpoint_dir / VOCAB_FILE
+        if vocab_file.exists():
+            from src.vocab import VocabRemapper, load_vocab_map
+
+            kept_ids, _ = load_vocab_map(vocab_file)
+            remapper = VocabRemapper(kept_ids, len(tokenizer))
+        gc.collect()
+        return model.to(device).eval(), tokenizer, remapper
+
+    # --- Delta checkpoint ---
+    meta = json.loads((checkpoint_dir / META_FILE).read_text(encoding="utf-8"))
+
+    # Asos model fp16 da yuklanadi, keyin (lug'at qisqartirilgandan so'ng)
+    # fp32 ga qaytariladi.
+    #
+    # Nima uchun: bu yerdagi xotira cho'qqisi — 278M parametrli asos model.
+    # fp32 da u 1.1 GB, fp16 da 550 MB. Qisqartirishdan keyin model 98M ga
+    # tushadi va fp32 ga qaytarish arzon (390 MB). Ya'ni fp16 faqat eng
+    # og'ir bir necha soniyaga qo'llanadi.
+    #
+    # Bu shunchaki optimizatsiya emas: 8 GB RAM li mashinada brauzer ochiq
+    # turganda fp32 yuklash "paging file too small" bilan yiqiladi.
     model = AutoModelForSequenceClassification.from_pretrained(
         meta["base_model"],
         num_labels=len(config["id2label"]),
         id2label={int(k): v for k, v in config["id2label"].items()},
         label2id=config["label2id"],
+        dtype=torch.float16,
     )
 
     # Tartib muhim: embeddinglar avval qisqartiriladi, delta undan keyin
@@ -142,9 +171,8 @@ def load_checkpoint(checkpoint_dir: Path, device: torch.device | str = "cpu"):
         shrink_embeddings(model, kept_ids)
         remapper = VocabRemapper(kept_ids, len(tokenizer))
 
+    # Delta ham fp16 da saqlangan — model hozir fp16 da, turlari mos.
     delta = load_file(str(checkpoint_dir / DELTA_FILE))
-    # fp16 da saqlangan — modelning o'z turiga (fp32) qaytaramiz.
-    delta = {k: v.float() for k, v in delta.items()}
 
     _, unexpected = model.load_state_dict(delta, strict=False)
     if unexpected:
@@ -153,6 +181,12 @@ def load_checkpoint(checkpoint_dir: Path, device: torch.device | str = "cpu"):
     # modeldan keldi. Bu kutilgan holat.
 
     del delta
+    gc.collect()
+
+    # Endi model 98M parametrga tushdi — fp32 ga qaytarish xavfsiz.
+    # CPU'da fp16 inference qo'llab-quvvatlanmaydigan operatsiyalar bor,
+    # shuning uchun bu qadam shart.
+    model = model.float()
     gc.collect()
     return model.to(device).eval(), tokenizer, remapper
 

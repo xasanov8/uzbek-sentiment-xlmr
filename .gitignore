@@ -24,3 +24,4 @@ reports/*.log
 
 # Delta checkpoint 136 MB — GitHub'ning 100 MB fayl chegarasidan katta.
 # Qayta yaratish: README'dagi "Qayta ishlab ko'rish" bo'limi (~13 daqiqa).
+reports/**/standalone/

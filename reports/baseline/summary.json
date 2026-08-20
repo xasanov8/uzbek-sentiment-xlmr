@@ -2,7 +2,7 @@
   "model": "tfidf+logreg",
   "test_acc": 0.6758,
   "test_macro_f1": 0.6749,
-  "train_seconds": 9.7,
+  "train_seconds": 6.7,
   "n_features": 61614,
   "device": "cpu"
 }

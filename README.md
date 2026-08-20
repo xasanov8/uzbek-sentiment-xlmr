@@ -333,8 +333,39 @@ delta checkpoint  : 136 MB   (71M x fp16)
 Yuklashda asos model HuggingFace keshidan olinadi, embedding jadvali
 `vocab_map.json` bo'yicha qisqartiriladi, so'ng ustiga delta qo'yiladi.
 Bu LoRA adapterlari bilan bir xil g'oya, faqat past darajali yoyilma
-o'rniga to'liq qatlamlar saqlanadi. Mustaqil checkpoint kerak bo'lsa
-`export_full_checkpoint()` mavjud.
+o'rniga to'liq qatlamlar saqlanadi.
+
+### Mustaqil checkpoint: inference uchun 2 GB emas, 400 MB
+
+Delta yondashuvining bitta kamchiligi bor: yuklash uchun asos modelni
+(1064 MB) xotiraga olish kerak. Xuddi o'sha kam xotirali mashinada bu
+yana `Segmentation fault` berdi — ya'ni **model bor, lekin undan
+foydalanib bo'lmaydi**.
+
+[`scripts/export_standalone.py`](scripts/export_standalone.py) buni hal
+qiladi: asos modelni xotiraga **umuman yuklamasdan**, `safetensors`
+faylni tenzor-ma-tenzor (embedding jadvalini esa qator-ma-qator) o'qib,
+bitta ixcham fayl yig'adi.
+
+```bash
+python scripts/export_standalone.py     --checkpoint reports/xlm-roberta-base/best     --out reports/xlm-roberta-base/standalone
+```
+
+```
+Asos model : model.safetensors (1064 MB)
+Lug'at     : 250,002 -> 16,088 token
+  embedding qisqartirildi -> (16088, 768)
+Jami parametr : 98,400,003
+Fayl hajmi    : 188 MB (float16)
+```
+
+| | Yuklash uchun kerak | Xotira cho'qqisi |
+|---|---|---|
+| Delta checkpoint | asos model (1064 MB) + delta (136 MB) | ~2 GB |
+| **Standalone** | **faqat 188 MB** | **~400 MB** |
+
+Eksport paytidagi xotira cho'qqisi — bitta o'qish oynasi, ya'ni ~60 MB.
+`load_checkpoint()` ikkala formatni ham avtomatik taniydi.
 
 ### O'qitish va test bahosi — alohida jarayonlar
 
@@ -530,12 +561,16 @@ python -m src.train --model xlm-roberta-base \
     --max-length 64 --lr 2.5e-5 \
     --freeze-embeddings --freeze-layers 2
 
-# 5. Baholash: confusion matrix, hisobot, xato tahlili, solishtiruv
-#    (ataylab alohida jarayon — yuqorida izohlangan)
-python -m src.evaluate --checkpoint reports/xlm-roberta-base/best
+# 5. Mustaqil checkpoint (ixtiyoriy, lekin kam xotirali mashinada shart)
+python scripts/export_standalone.py     --checkpoint reports/xlm-roberta-base/best     --out reports/xlm-roberta-base/standalone
 
-# 6. Sinab ko'rish
-python scripts/predict.py --text "juda yoqdi rahmat" "pul isrof qildim"
+# 6. Baholash: confusion matrix, hisobot, xato tahlili, solishtiruv
+#    (ataylab alohida jarayon — yuqorida izohlangan)
+#    --device cpu kam xotirali mashinada ishonchliroq
+python -m src.evaluate --checkpoint reports/xlm-roberta-base/standalone --device cpu
+
+# 7. Sinab ko'rish
+python scripts/predict.py     --checkpoint reports/xlm-roberta-base/standalone --device cpu     --text "juda yoqdi rahmat" "pul isrof qildim"
 ```
 
 Muhit: Windows 11, RTX 3050 Ti Laptop (4 GB VRAM), 8 GB RAM,
@@ -564,6 +599,7 @@ pytest -q
 scripts/
   prepare_data.py    HF -> tozalash -> dedupe -> balanslash -> jsonl
   prune_vocab.py     korpus asosida lug'atni 250k -> 16k ga qisqartirish
+  export_standalone.py  delta -> mustaqil checkpoint (oqim tarzida)
   predict.py         tayyor model bilan bashorat (CLI)
 src/
   labels.py          yorliqlar va JSONL o'qish (torch'siz — baseline uchun)

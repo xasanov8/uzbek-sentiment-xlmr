@@ -26,8 +26,11 @@ EMOJI = {"negative": "🔴", "neutral": "🟡", "positive": "🟢"}
 
 
 @torch.no_grad()
-def predict(texts: list[str], checkpoint: Path, batch_size: int = 32) -> list[dict]:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+def predict(texts: list[str], checkpoint: Path, batch_size: int = 32,
+            device: str = "auto") -> list[dict]:
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = torch.device(device)
     model, tokenizer, remapper = load_checkpoint(checkpoint, device)
 
     results: list[dict] = []
@@ -57,6 +60,7 @@ def main() -> None:
                         default=Path("reports/xlm-roberta-base/best"))
     parser.add_argument("--text", nargs="*", default=None)
     parser.add_argument("--file", type=Path, default=None)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     args = parser.parse_args()
 
     if args.text:
@@ -76,7 +80,7 @@ def main() -> None:
         ]
         print("(matn berilmadi — namuna sharhlar ishlatilmoqda)\n")
 
-    for row in predict(texts, args.checkpoint):
+    for row in predict(texts, args.checkpoint, device=args.device):
         mark = EMOJI.get(row["label"], "")
         scores = "  ".join(f"{k}={v:.3f}" for k, v in row["scores"].items())
         print(f"{mark} {row['label']:<9} ({row['confidence']:.3f})  {row['text']}")

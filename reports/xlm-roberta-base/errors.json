@@ -11,7 +11,7 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "positive",
-    "confidence": 0.9774
+    "confidence": 0.9773
   },
   {
     "text": "narxlari ajoyib bunday narxda hech qayerdan topolmisiz tavsiya qilaman sifati ham zòr. tozalashga juda qulay ekan",
@@ -32,7 +32,7 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "negative",
-    "confidence": 0.9655
+    "confidence": 0.9656
   },
   {
     "text": "juda ham zur hudi uzidan ekan pijamami hammaga tafsiya etaman katta rahmat!",
@@ -53,7 +53,7 @@
     "rating": "poor",
     "true": "negative",
     "pred": "positive",
-    "confidence": 0.964
+    "confidence": 0.9639
   },
   {
     "text": "mahsulotni ovoldm raxmat kottakon. mahsulot sifati alo darajada ishilaga omad",
@@ -67,21 +67,21 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "negative",
-    "confidence": 0.9634
+    "confidence": 0.9633
   },
   {
     "text": "sifatiga gap yoq , buni qana qib olaman",
     "rating": "fair",
     "true": "neutral",
     "pred": "positive",
-    "confidence": 0.9632
+    "confidence": 0.9631
   },
   {
     "text": "yemon emas. tavsiya kilaman",
     "rating": "fair",
     "true": "neutral",
     "pred": "negative",
-    "confidence": 0.9632
+    "confidence": 0.9631
   },
   {
     "text": "menga bu krossovka juda yoqdi rasmda ko'rsatilganidek ekan uzum market va uni hodimlariga katta rahmat",
@@ -102,7 +102,7 @@
     "rating": "excellent",
     "true": "positive",
     "pred": "negative",
-    "confidence": 0.9616
+    "confidence": 0.9615
   },
   {
     "text": "uzum marketga gap yo'q. olgan maxsulotim o'zimga yoqdi va mos keldi",
@@ -116,7 +116,7 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "positive",
-    "confidence": 0.9591
+    "confidence": 0.959
   },
   {
     "text": "juda ajoyib,sifatli va hamyonbop menga yoqdi rahmat kattakon",
@@ -137,7 +137,7 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "negative",
-    "confidence": 0.9554
+    "confidence": 0.9555
   },
   {
     "text": "puliga arzimaydi tel qilinganda gapglashalmayapman",
@@ -172,6 +172,6 @@
     "rating": "fair",
     "true": "neutral",
     "pred": "negative",
-    "confidence": 0.9509
+    "confidence": 0.9506
   }
 ]

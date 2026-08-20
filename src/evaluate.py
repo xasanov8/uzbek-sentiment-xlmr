@@ -74,12 +74,18 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=128)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--errors", type=int, default=25)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto",
+                        help="Kam xotirali mashinada cpu ishonchliroq")
     args = parser.parse_args()
 
     out_dir = args.out or args.checkpoint.parent
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if args.device == "auto":
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    else:
+        device = torch.device(args.device)
+    print(f"Qurilma: {device}")
     model, tokenizer, remapper = load_checkpoint(args.checkpoint, device)
 
     _, _, test_loader = build_loaders(
